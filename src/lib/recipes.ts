@@ -158,7 +158,7 @@ export const RECIPES: Recipe[] = [
     slug: "canh-bi-dao-tom",
     name: "Canh bí đao nấu tôm",
     description: "Canh thanh mát ngày nóng, ngọt tự nhiên từ tôm tươi.",
-    image: u("photo-1604908554007-087b58d2b2cd"),
+    image: u("photo-1547592166-23ac45744acd"),
     palette: ["#8DB580", "#F2A07B"],
     region: "bac", spice: 0, prepMinutes: 10, cookMinutes: 12, difficulty: "Dễ", servings: 3, cost: 60000,
     diet: ["it-dau", "khong-sua"], allergens: ["tom", "hai-san"],

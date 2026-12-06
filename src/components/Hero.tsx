@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useHin } from "@/lib/store";
 import { Icon } from "./Icon";
 import { IngredientInput, IngredientTags } from "./IngredientInput";
@@ -12,12 +12,19 @@ export const HERO_IMAGE = "https://images.unsplash.com/photo-1556909114-f6e7ad7d
 export function Hero({ onExplore }: { onExplore: () => void }) {
   const { ingredients } = useHin();
   const [imgOk, setImgOk] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+  // Ảnh có thể tải xong trước khi React gắn onLoad (trang tĩnh) – kiểm tra lại khi mount
+  useEffect(() => {
+    const el = imgRef.current;
+    if (el?.complete && el.naturalWidth > 0) setImgOk(true);
+  }, []);
 
   return (
     <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28 text-cream sm:pt-32" aria-labelledby="hero-title">
       <div className="absolute inset-0 -z-10">
         <KitchenScene className="h-full w-full" />
         <img
+          ref={imgRef}
           src={HERO_IMAGE}
           alt=""
           onLoad={() => setImgOk(true)}

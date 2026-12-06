@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Ảnh món ăn. Nếu ảnh không tải được (mất mạng, link hỏng) thì vẽ minh hoạ
@@ -10,6 +10,14 @@ export function FoodImage({ src, alt, palette, className = "" }: { src: string; 
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [a, b] = palette;
+  const imgRef = useRef<HTMLImageElement>(null);
+  // Ảnh có thể đã tải xong (hoặc lỗi) trước khi React gắn sự kiện
+  useEffect(() => {
+    const el = imgRef.current;
+    if (!el?.complete) return;
+    if (el.naturalWidth > 0) setLoaded(true);
+    else setFailed(true);
+  }, [src]);
 
   return (
     <div className={`relative overflow-hidden bg-beige ${className}`}>
@@ -35,6 +43,7 @@ export function FoodImage({ src, alt, palette, className = "" }: { src: string; 
       </svg>
       {!failed && (
         <img
+          ref={imgRef}
           src={src}
           alt={alt}
           loading="lazy"
