@@ -6,9 +6,10 @@ Trợ lý nấu ăn: nhập nguyên liệu đang có, chọn khẩu vị / ngân
 
 ## Trang web
 
-Bản đang chạy: **https://thuhiennguyen27108-netizen.github.io/nau-an-cung-hin/**
+- **Vercel (bản chính, có API):** https://nau-an-cung-hin.vercel.app
+- **GitHub Pages (bản tĩnh, không có API):** https://thuhiennguyen27108-netizen.github.io/nau-an-cung-hin/
 
-Mỗi lần đẩy mã lên nhánh `main`, GitHub Actions (`.github/workflows/deploy.yml`) tự build bản tĩnh và cập nhật trang. Bản trên GitHub Pages không có `api/recommend` (Pages không chạy mã server); khi cần API/AI, triển khai lên Vercel – cấu hình đã sẵn.
+Mỗi lần đẩy mã lên nhánh `main`, cả hai nơi tự build và cập nhật: Vercel qua tích hợp GitHub, Pages qua `.github/workflows/deploy.yml`. Khi gắn AI, thêm `AI_API_KEY` vào Environment Variables của dự án trên Vercel (không đưa vào mã nguồn).
 
 ## Chạy dự án
 
