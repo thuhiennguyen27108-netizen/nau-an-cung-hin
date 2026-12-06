@@ -72,7 +72,9 @@ export function RecipeDetailView() {
   return (
     <article className="pb-20">
       <header className="relative isolate overflow-hidden bg-ink pb-10 pt-24 text-cream">
-        <FoodImage src={recipe.image} alt={recipe.name} palette={recipe.palette} className="absolute inset-0 -z-10 h-full w-full opacity-60" />
+        <div className="absolute inset-0 -z-10 opacity-60">
+          <FoodImage src={recipe.image} alt={recipe.name} palette={recipe.palette} className="h-full w-full" />
+        </div>
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-ink/30" />
         <div className="mx-auto max-w-6xl px-5">
           <Link href="/kham-pha" className="inline-flex items-center gap-1 rounded-xl py-2 pr-3 text-sm font-semibold text-cream/85 hover:text-white">
